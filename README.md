@@ -1,5 +1,4 @@
 # GetFly Personal To-Do App
-# GetFly Personal To-Do App
 
 A personal task management web application developed as part of the **GetFly Technologies Full Stack Developer Intern – Web Assignment (December 2026)**.
 
