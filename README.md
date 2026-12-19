@@ -107,7 +107,7 @@ getfly-personal-todo/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ayush3038/getfly-personal-todo.git
 cd getfly-personal-todo
 ```
 
