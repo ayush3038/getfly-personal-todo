@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Alert from "../components/Alert";
 import { useAuth } from "../context/useAuth";
+import { usePWAInstall } from "../context/usePWAInstall";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function RegisterPage() {
   const { register } = useAuth();
+  const { canInstall, openInstallModal } = usePWAInstall();
   const navigate = useNavigate();
 
   const [name, setName] = useState("");
@@ -71,7 +73,19 @@ export default function RegisterPage() {
       <div className="auth-card">
         <div className="auth-header">
           <div className="brand-mark brand-mark-lg" aria-hidden="true">
-            GF
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+              <path d="M8 12.5l2.8 2.8L16.5 9.5" />
+            </svg>
           </div>
           <h1 className="auth-title">Create your account</h1>
           <p className="auth-subtitle">
@@ -176,6 +190,18 @@ export default function RegisterPage() {
             Sign in
           </Link>
         </p>
+
+        {canInstall && (
+          <div className="auth-install-wrap">
+            <button
+              type="button"
+              className="btn btn-sm btn-secondary btn-full"
+              onClick={openInstallModal}
+            >
+              Install App
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

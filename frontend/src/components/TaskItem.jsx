@@ -62,6 +62,7 @@ export default function TaskItem({
                 <span
                   className={`badge badge-priority-${task.priority.toLowerCase()}`}
                 >
+                  <span className="badge-dot" aria-hidden="true" />
                   {task.priority}
                 </span>
                 <span

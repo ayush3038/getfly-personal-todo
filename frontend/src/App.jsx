@@ -1,8 +1,11 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import AppLayout from "./components/AppLayout";
+import OfflineBanner from "./components/OfflineBanner";
+import PWAInstallPrompt from "./components/PWAInstallPrompt";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";
 import { AuthProvider } from "./context/AuthContext";
+import { PWAInstallProvider } from "./context/PWAInstallContext";
 import DashboardPage from "./pages/DashboardPage";
 import LoginPage from "./pages/LoginPage";
 import ProfilePage from "./pages/ProfilePage";
@@ -13,8 +16,11 @@ import TasksPage from "./pages/TasksPage";
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
+      <PWAInstallProvider>
+        <BrowserRouter>
+          <OfflineBanner />
+          <PWAInstallPrompt />
+          <Routes>
           <Route
             path="/login"
             element={
@@ -48,7 +54,8 @@ export default function App() {
 
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
-      </BrowserRouter>
+        </BrowserRouter>
+      </PWAInstallProvider>
     </AuthProvider>
   );
 }

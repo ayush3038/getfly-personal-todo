@@ -1,4 +1,26 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+function resolveApiBaseUrl() {
+  const configuredUrl = import.meta.env.VITE_API_URL?.trim();
+  if (configuredUrl) {
+    return configuredUrl.replace(/\/+$/, "");
+  }
+
+  const isLocalHttp =
+    typeof window !== "undefined" &&
+    window.location?.protocol === "http:" &&
+    Boolean(window.location?.hostname);
+
+  if (import.meta.env.DEV || isLocalHttp) {
+    const hostname =
+      typeof window !== "undefined" && window.location?.hostname
+        ? window.location.hostname
+        : "localhost";
+    return `http://${hostname}:5000/api`;
+  }
+
+  return "";
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 const TOKEN_STORAGE_KEY = "getfly_todo_token";
 
 let unauthorizedHandler = null;

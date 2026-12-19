@@ -11,10 +11,10 @@ import { useTaskActions } from "../hooks/useTaskActions";
 import { tasksApi } from "../services/api";
 
 const OVERVIEW_TABS = [
-  { key: "pending", label: "Pending" },
-  { key: "overdue", label: "Overdue" },
-  { key: "upcoming", label: "Upcoming" },
-  { key: "completed", label: "Completed" },
+  { key: "pending", label: "Pending", hint: "Open tasks" },
+  { key: "overdue", label: "Overdue", hint: "Past due date" },
+  { key: "upcoming", label: "Upcoming", hint: "Scheduled ahead" },
+  { key: "completed", label: "Completed", hint: "Finished tasks" },
 ];
 
 export default function DashboardPage() {
@@ -165,6 +165,28 @@ export default function DashboardPage() {
         <Alert type="error" message={error} onDismiss={() => setError("")} />
       )}
 
+      <section className="overview-progress-card" aria-label="Completion progress">
+        <div className="overview-progress-header">
+          <span className="overview-progress-title">Overall Progress</span>
+          <span className="overview-progress-meta">
+            {counts.completed} of {counts.total} completed ({completionPercent}%)
+          </span>
+        </div>
+        <div
+          className="progress-track"
+          role="progressbar"
+          aria-valuenow={completionPercent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Task completion percentage"
+        >
+          <div
+            className="progress-fill"
+            style={{ width: `${completionPercent}%` }}
+          />
+        </div>
+      </section>
+
       <section className="stats-grid" aria-label="Task overview">
         {OVERVIEW_TABS.map((tab) => {
           const isActive = activeStatus === tab.key;
@@ -178,8 +200,12 @@ export default function DashboardPage() {
               onClick={() => handleTabChange(tab.key)}
               aria-pressed={isActive}
             >
-              <span className="stat-label">{tab.label}</span>
+              <div className="stat-card-top">
+                <span className="stat-label">{tab.label}</span>
+                <span className={`stat-dot stat-dot-${tab.key}`} aria-hidden="true" />
+              </div>
               <span className="stat-value">{counts[tab.key]}</span>
+              <span className="stat-hint">{tab.hint}</span>
             </button>
           );
         })}
